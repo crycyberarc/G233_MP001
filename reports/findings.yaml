@@ -36,18 +36,18 @@ tracking:
   champion_version: 1
 monitoring:
   psi:
-    route_km: null
-    stops: null
-    passengers: null
-    hour: null
-    temp_c: null
-    driver_exp_yr: null
-  most_drifted_feature: null
+    route_km: 0.0608
+    stops: 6.6195
+    passengers: 0.0078
+    hour: 0.0234
+    temp_c: 0.0228
+    driver_exp_yr: 0.014
+  most_drifted_feature: stops
   mae_by_group:
-    North: null
-    South: null
-    East: null
-  worst_served_group: null
+    East: 3.6237
+    North: 3.2611
+    South: 15.8296
+  worst_served_group: South
   mae_v1_on_check: null
   mae_v2_on_check: null
   decision: null
