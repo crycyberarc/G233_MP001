@@ -14,6 +14,10 @@ Extract `train.csv` and `later.csv` from the original ZIP into `data/raw/`. Keep
 
 Run `python -m src.bus_delay.data` to audit the raw data. Run `python -m src.bus_delay.train` with a fresh local tracking database to reproduce v1 from the original train data. The tracked `mlflow.db` records the successful v1 runs.
 
+## Holdout inference
+
+Run `python -m src.bus_delay.predict` from the repository root to load the exported v1 champion at `models/model.joblib`, validate the holdout identifiers and feature schema, and generate `reports/holdout_predictions.csv`. The output contains `record_id` and `prediction_delay_min` in the original holdout row order. The script rejects duplicate or missing IDs, row-count mismatches, and non-finite predictions. GitHub Actions also generates this file and publishes it as a workflow artifact.
+
 ## Serve predictions
 
 The service loads the v1 champion from `models/model.joblib`. Start the API with `python -m uvicorn app.main:app --port 8000`. The interactive API is at `/docs`, the status endpoint is `GET /health`, and the prediction endpoint is `POST /predict`.
