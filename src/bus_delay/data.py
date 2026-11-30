@@ -39,6 +39,19 @@ def normalize_weather(series):
     return series.str.strip().str.lower().replace({"cle.": "clear", "rai.": "rain", "fog.": "fog"})
 
 
+def experience_in_months(frame):
+    """True when East driver experience is still recorded in months."""
+    zone = frame["depot_zone"].eq(EXPERIENCE_ZONE)
+    east = pd.to_numeric(frame.loc[zone, "driver_exp_yr"], errors="coerce").dropna()
+    other = pd.to_numeric(frame.loc[~zone, "driver_exp_yr"], errors="coerce").dropna()
+    if east.empty or other.empty:
+        return False
+    return bool(
+        east.mod(MONTHS_PER_YEAR).eq(0).all()
+        and east.median() >= other.median() * MONTHS_PER_YEAR / 2
+    )
+
+
 def clean_train(frame):
     """Return clean features, the observation date, and the target."""
     cleaned = frame.loc[:, ["date", *FEATURES, TARGET]].copy()
