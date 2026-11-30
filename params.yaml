@@ -20,3 +20,7 @@ training:
       max_iter: 200
       max_leaf_nodes: 15
       l2_regularization: 1.0
+retraining:
+  experiment: G233 MP001 v2
+  check_fraction: 0.30
+  min_improvement: 0.0
