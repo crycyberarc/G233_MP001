@@ -71,3 +71,15 @@ def test_generate_predictions_rejects_non_finite_model_output(tmp_path):
 
     with pytest.raises(ValueError, match="non-finite"):
         generate_predictions(FixedModel([1.0, np.nan]), source, tmp_path / "out.csv")
+
+
+def test_generate_predictions_keeps_east_experience_already_in_years(tmp_path):
+    frame = holdout_frame()
+    frame.loc[0, "driver_exp_yr"] = 6.0
+    source = tmp_path / "holdout.csv"
+    frame.to_csv(source, index=False)
+    model = FixedModel([11.5, 13.25])
+
+    generate_predictions(model, source, tmp_path / "out.csv")
+
+    assert model.received_features["driver_exp_yr"].tolist() == [6.0, 7.0]

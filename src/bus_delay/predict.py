@@ -1,4 +1,4 @@
-"""Generate final holdout predictions with the registered v1 champion export."""
+"""Generate final holdout predictions with the registered champion export."""
 
 from pathlib import Path
 
@@ -6,7 +6,14 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from .data import EXPERIENCE_ZONE, FEATURES, MONTHS_PER_YEAR, load_config, normalize_weather
+from .data import (
+    EXPERIENCE_ZONE,
+    FEATURES,
+    MONTHS_PER_YEAR,
+    experience_in_months,
+    load_config,
+    normalize_weather,
+)
 
 
 def generate_predictions(model, input_path, output_path):
@@ -21,12 +28,12 @@ def generate_predictions(model, input_path, output_path):
 
     features = holdout.loc[:, FEATURES].copy()
     features["weather"] = normalize_weather(features["weather"])
-    # Match the group-specific unit repair applied during v1 training.
-    east_rows = features["depot_zone"].eq(EXPERIENCE_ZONE)
-    features.loc[east_rows, "driver_exp_yr"] = (
-        pd.to_numeric(features.loc[east_rows, "driver_exp_yr"], errors="raise")
-        / MONTHS_PER_YEAR
-    )
+    features["driver_exp_yr"] = pd.to_numeric(features["driver_exp_yr"], errors="raise").astype(float)
+    # The East months-for-years mix-up only exists in the original period.
+    # Repair it only when this file still records East experience in months.
+    if experience_in_months(features):
+        east_rows = features["depot_zone"].eq(EXPERIENCE_ZONE)
+        features.loc[east_rows, "driver_exp_yr"] /= MONTHS_PER_YEAR
     predictions = np.asarray(model.predict(features), dtype=float).reshape(-1)
     if len(predictions) != len(holdout):
         raise ValueError(
