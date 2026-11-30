@@ -33,7 +33,7 @@ tracking:
   experiment_name: G233 MP001 v1
   best_run_id: 9a9ceaa257f940fab292affdcf68386e
   registered_model_name: G233-MP001-bus-delay
-  champion_version: 1
+  champion_version: 2
 monitoring:
   psi:
     route_km: 0.0608
@@ -48,6 +48,6 @@ monitoring:
     North: 3.2611
     South: 15.8296
   worst_served_group: South
-  mae_v1_on_check: null
-  mae_v2_on_check: null
-  decision: null
+  mae_v1_on_check: 6.4313
+  mae_v2_on_check: 3.6419
+  decision: promote_v2
